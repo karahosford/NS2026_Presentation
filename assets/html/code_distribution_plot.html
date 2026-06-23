@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Code Distribution Plot</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; }
+    #distributionPlot { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+
+<div id="distributionPlot"></div>
+
+<script>
+  var plotData = [{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[1,0,1,0,0,1,2,1,4,5,0,1,0,2,4,1,1,1,1,1],"mode":"lines+markers","line":{"color":"rgba(102,194,165,1)","shape":"spline"},"type":"scatter","name":"Contagion"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[13,6,7,3,4,10,9,7,8,13,12,4,7,7,5,6,8,5,2,2],"mode":"lines+markers","line":{"color":"rgba(239,150,106,1)","shape":"spline"},"type":"scatter","name":"Dehumanization"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[2,1,2,1,4,3,4,3,0,1,2,3,3,3,2,7,0,1,1,1],"mode":"lines+markers","line":{"color":"rgba(178,156,177,1)","shape":"spline"},"type":"scatter","name":"Identity inval."},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[7,8,6,8,7,12,8,5,8,14,10,8,9,6,6,8,9,10,4,4],"mode":"lines+markers","line":{"color":"rgba(201,148,198,1)","shape":"spline"},"type":"scatter","name":"Inst. capture"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[8,2,3,4,3,4,7,8,11,4,9,7,2,2,1,5,8,4,8,1],"mode":"lines+markers","line":{"color":"rgba(205,180,144,1)","shape":"spline"},"type":"scatter","name":"Med. alarmism"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[1,0,0,2,1,1,2,0,0,1,4,2,1,1,0,1,0,5,1,1],"mode":"lines+markers","line":{"color":"rgba(202,217,72,1)","shape":"spline"},"type":"scatter","name":"Mobilization"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[0,1,1,1,5,2,2,1,0,0,0,1,0,0,0,1,0,1,0,0],"mode":"lines+markers","line":{"color":"rgba(250,212,80,1)","shape":"spline"},"type":"scatter","name":"Moral panic"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[1,0,0,0,0,0,0,0,0,4,1,0,0,2,1,0,0,1,0,0],"mode":"lines+markers","line":{"color":"rgba(223,194,152,1)","shape":"spline"},"type":"scatter","name":"Pred./grooming"},{"x":[0.025,0.075,0.125,0.175,0.225,0.275,0.325,0.375,0.425,0.475,0.525,0.575,0.625,0.675,0.725,0.775,0.825,0.875,0.925,0.975],"y":[2,1,0,0,2,0,0,1,3,3,0,1,3,0,3,1,2,4,2,1],"mode":"lines+markers","line":{"color":"rgba(179,179,179,1)","shape":"spline"},"type":"scatter","name":"Proxy valid."}];
+
+  var layout = {"margin":{"b":60,"l":70,"t":60,"r":130},"title":"All Videos Combined: Code Distribution Across Normalized Time","legend":{"orientation":"v","x":1.002,"xanchor":"left","y":1,"yanchor":"top","font":{"size":8},"bgcolor":"rgba(255,255,255,0.92)","bordercolor":"rgba(200,200,200,0.8)","borderwidth":1,"itemwidth":24,"itemsizing":"constant"},"xaxis":{"domain":[0,0.87],"automargin":true,"title":"Normalized time","tickmode":"array","tickvals":[0,0.2,0.4,0.6,0.8,1],"ticktext":["0.0","0.2","0.4","0.6","0.8","1.0"]},"yaxis":{"domain":[0,1],"automargin":true,"title":"Count per bin"},"hovermode":"closest","showlegend":true, "autosize": true};
+
+  // Add hovertemplate to each trace
+  plotData.forEach(function(trace) {
+    trace.hovertemplate = "Code: %{fullData.name}<br>Normalized time: %{x:.2f}<br>Count: %{y}<extra></extra>";
+  });
+
+  Plotly.newPlot('distributionPlot', plotData, layout, {responsive: true});
+
+</script>
+</body>
+</html>
