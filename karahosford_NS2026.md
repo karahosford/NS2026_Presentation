@@ -20,7 +20,7 @@ transition: fade
 
 * Social media algorithms function as potent delivery mechanisms for ideological harm, transforming engagement-based architectures into vectors for systemic victimisation.
 
-* This **snapshot** explores how conservative LGBT content creators propagating anti-trans moral panics.
+* This **snapshot** explores how conservative LGBT content creators propagate anti-trans moral panics.
 
 * By weaponising marginalised status, these creators provide cisgender audiences with "social permission" for hostility, mitigating the stigma of bigotry via proxy amplification.
 
